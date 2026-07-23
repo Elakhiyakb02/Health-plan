@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F4F0E6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="My plan">
+<title>My plan · Elakhiya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237C2D3E'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='58' font-weight='500' text-anchor='middle' fill='%23FBF8EF'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237C2D3E'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='58' font-weight='500' text-anchor='middle' fill='%23FBF8EF'%3EE%3C/text%3E%3C/svg%3E">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+:root {
+  --bg: #F4F0E6;
+  --surface: #FBF8EF;
+  --surface-2: #F8F4E9;
+  --ink: #1C1917;
+  --graphite: #57534E;
+  --muted: #A8A29E;
+  --border: #E7DFD1;
+  --border-strong: #D4C8B3;
+  --accent: #7C2D3E;
+  --accent-soft: #F5E9EC;
+  --success: #4A6B3A;
+  --success-soft: #E8EEDD;
+  --warning: #8F6B1F;
+  --warning-soft: #F5EAD1;
+  --danger: #8B3A2E;
+  --danger-soft: #F5DED8;
+  --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --nav-h: 68px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  min-height: 100vh;
+  padding-bottom: calc(var(--nav-h) + var(--safe-bottom));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+header {
+  padding: calc(var(--safe-top) + 18px) 20px 14px;
+  border-bottom: 0.5px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: saturate(140%) blur(6px);
+}
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: var(--accent); color: var(--surface);
+  font-family: var(--serif); font-weight: 500; font-size: 19px;
+  display: flex; align-items: center; justify-content: center;
+  letter-spacing: -0.02em;
+}
+.brand-name {
+  font-family: var(--serif); font-weight: 500; font-size: 17px;
+  letter-spacing: -0.01em; color: var(--ink);
+}
+.brand-name em { font-style: italic; color: var(--accent); font-weight: 400; }
+.day-count {
+  font-family: var(--sans); font-size: 12px; font-weight: 500;
+  color: var(--graphite); text-align: right;
+  padding: 5px 10px; border-radius: 6px; background: var(--surface-2);
+  border: 0.5px solid var(--border);
+}
+.day-count span { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+main { padding: 0; }
+.section { display: none; padding: 24px 20px 40px; }
+.section.active { display: block; }
+
+/* Typography */
+h1 {
+  font-family: var(--serif); font-weight: 500; font-size: 32px;
+  line-height: 1.1; letter-spacing: -0.02em; color: var(--ink);
+  margin-bottom: 6px;
+}
+h1 em { font-style: italic; color: var(--accent); font-weight: 400; }
+h2 {
+  font-family: var(--serif); font-weight: 500; font-size: 22px;
+  line-height: 1.15; letter-spacing: -0.01em;
+  margin: 32px 0 12px;
+}
+h3 {
+  font-family: var(--sans); font-weight: 500; font-size: 13px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--graphite); margin: 24px 0 10px;
+}
+h3.first { margin-top: 0; }
+.eyebrow {
+  font-family: var(--sans); font-weight: 500; font-size: 12px;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--accent); margin-bottom: 8px;
+}
+.lede { font-family: var(--serif); font-size: 17px; line-height: 1.5; color: var(--graphite); font-weight: 400; }
+p { color: var(--graphite); }
+p + p { margin-top: 10px; }
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.card.tight { padding: 12px 14px; }
+.card.accent { background: var(--accent-soft); border-color: rgba(124,45,62,0.15); }
+.card-label {
+  font-size: 12px; color: var(--graphite);
+  text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;
+  margin-bottom: 6px;
+}
+.card-num {
+  font-family: var(--serif); font-size: 30px; font-weight: 500;
+  color: var(--ink); letter-spacing: -0.02em; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.card-num small { font-size: 15px; color: var(--graphite); font-weight: 400; margin-left: 3px; }
+.card-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+     color: var(--muted); padding: 8px 8px 8px 0; border-bottom: 0.5px solid var(--border-strong); }
+td { padding: 10px 8px 10px 0; border-bottom: 0.5px solid var(--border); vertical-align: top; color: var(--ink); font-size: 14px; }
+tr:last-child td { border-bottom: none; }
+td.dim { color: var(--graphite); font-size: 13px; }
+td.time { color: var(--accent); font-family: var(--serif); font-weight: 500; font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.num { font-variant-numeric: tabular-nums; font-weight: 500; }
+
+.table-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; overflow: hidden; }
+.table-card table { font-size: 13.5px; }
+.table-card td { padding: 9px 6px 9px 0; }
+
+/* Badges */
+.badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 500; letter-spacing: 0.02em; }
+.badge-heavy { background: var(--danger-soft); color: var(--danger); }
+.badge-mod { background: var(--warning-soft); color: var(--warning); }
+.badge-light { background: var(--success-soft); color: var(--success); }
+.badge-off { background: var(--surface-2); color: var(--muted); border: 0.5px solid var(--border); }
+
+/* Rules list */
+.rule {
+  display: flex; gap: 14px; padding: 14px 0;
+  border-bottom: 0.5px solid var(--border);
+}
+.rule:last-child { border-bottom: none; }
+.rule-num {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: 22px; color: var(--accent);
+  min-width: 28px; line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.rule-text { color: var(--ink); font-size: 14.5px; line-height: 1.5; padding-top: 3px; }
+
+/* Missed protocol */
+.missed-item {
+  padding: 12px 0;
+  border-bottom: 0.5px dashed var(--border-strong);
+}
+.missed-item:last-child { border-bottom: none; }
+.missed-title { font-weight: 500; font-size: 14px; color: var(--ink); margin-bottom: 3px; }
+.missed-title::before { content: '→ '; color: var(--accent); }
+.missed-body { font-size: 13.5px; color: var(--graphite); line-height: 1.5; }
+
+/* Bottom nav */
+nav.bottomnav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: calc(var(--nav-h) + var(--safe-bottom));
+  padding-bottom: var(--safe-bottom);
+  background: var(--surface);
+  border-top: 0.5px solid var(--border);
+  display: flex; z-index: 20;
+}
+nav.bottomnav button {
+  flex: 1; background: none; border: none; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; padding: 8px 4px;
+  font-family: var(--sans); font-size: 10.5px; font-weight: 500;
+  color: var(--muted); letter-spacing: 0.02em;
+  transition: color 0.15s;
+}
+nav.bottomnav button svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+nav.bottomnav button.active { color: var(--accent); }
+nav.bottomnav button.active svg { stroke-width: 1.8; }
+nav.bottomnav button:active { transform: scale(0.96); }
+
+/* Segmented control */
+.segmented {
+  display: flex; background: var(--surface-2);
+  border: 0.5px solid var(--border); border-radius: 10px;
+  padding: 3px; margin-bottom: 16px;
+}
+.segmented button {
+  flex: 1; background: none; border: none; cursor: pointer;
+  padding: 8px 10px; font-family: var(--sans); font-size: 13px; font-weight: 500;
+  color: var(--graphite); border-radius: 7px;
+  transition: all 0.15s;
+}
+.segmented button.active {
+  background: var(--surface); color: var(--ink);
+  box-shadow: 0 1px 2px rgba(28,25,23,0.06);
+}
+
+/* Forms */
+label { display: block; font-size: 12px; color: var(--graphite); font-weight: 500; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+input[type="date"], input[type="number"], input[type="text"], textarea, select {
+  width: 100%; padding: 11px 12px;
+  background: var(--surface); border: 0.5px solid var(--border-strong);
+  border-radius: 8px; font-family: var(--sans); font-size: 15px;
+  color: var(--ink);
+}
+input:focus, textarea:focus, select:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+textarea { resize: vertical; min-height: 60px; }
+.form-row { margin-bottom: 12px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+button.primary {
+  background: var(--accent); color: var(--surface);
+  border: none; border-radius: 8px; padding: 12px 18px;
+  font-family: var(--sans); font-size: 14.5px; font-weight: 500;
+  cursor: pointer; width: 100%; margin-top: 8px;
+  transition: opacity 0.15s;
+}
+button.primary:active { opacity: 0.85; }
+button.secondary {
+  background: none; color: var(--accent);
+  border: 0.5px solid var(--accent); border-radius: 8px; padding: 10px 14px;
+  font-family: var(--sans); font-size: 13.5px; font-weight: 500;
+  cursor: pointer;
+}
+
+/* Weight chart */
+.chart-wrap {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: 12px; padding: 16px; margin-bottom: 16px;
+}
+.chart-empty { text-align: center; color: var(--muted); font-size: 13px; padding: 40px 20px; font-family: var(--serif); font-style: italic; }
+
+/* Weight log list */
+.log-entry {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; border-bottom: 0.5px solid var(--border);
+  font-size: 14px;
+}
+.log-entry:last-child { border-bottom: none; }
+.log-date { color: var(--graphite); font-size: 13px; }
+.log-weight { font-family: var(--serif); font-size: 17px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.log-delete { background: none; border: none; color: var(--muted); font-size: 18px; cursor: pointer; padding: 4px 8px; line-height: 1; }
+.log-delete:active { color: var(--danger); }
+
+/* Reminder / signature */
+.signature {
+  margin-top: 32px; padding: 20px;
+  border-left: 2px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 8px 8px 0;
+}
+.signature-text {
+  font-family: var(--serif); font-style: italic;
+  font-size: 16px; line-height: 1.5; color: var(--ink);
+}
+.signature-attr {
+  font-size: 12px; color: var(--muted);
+  margin-top: 8px; letter-spacing: 0.04em;
+}
+
+/* Snack list */
+.snack-item {
+  padding: 12px 14px; background: var(--surface-2);
+  border-radius: 8px; margin-bottom: 8px;
+  border-left: 2px solid var(--accent);
+}
+.snack-name { font-weight: 500; color: var(--ink); font-size: 14px; margin-bottom: 2px; }
+.snack-detail { font-size: 12.5px; color: var(--graphite); line-height: 1.5; }
+
+/* Today section specific */
+.today-hero {
+  margin-bottom: 24px;
+}
+.next-up {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: 12px; padding: 14px 16px; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.next-up-mark { width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+                display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 15px; font-weight: 500; flex-shrink: 0; }
+.next-up-body { flex: 1; min-width: 0; }
+.next-up-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+.next-up-what { font-size: 14.5px; color: var(--ink); margin-top: 2px; font-weight: 500; }
+.next-up-when { font-size: 12.5px; color: var(--accent); font-family: var(--serif); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* Rest day / off state */
+.rest-note {
+  padding: 14px; background: var(--surface-2); border-radius: 8px;
+  font-size: 13px; color: var(--graphite); border-left: 2px solid var(--muted);
+  margin-bottom: 12px;
+}
+
+/* Exercise item */
+.exercise-line { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 0.5px solid var(--border); font-size: 13.5px; }
+.exercise-line:last-child { border-bottom: none; }
+.ex-name { color: var(--ink); flex: 1; padding-right: 8px; }
+.ex-scheme { color: var(--graphite); font-variant-numeric: tabular-nums; font-weight: 500; white-space: nowrap; font-size: 13px; }
+
+/* Notes/callouts */
+.callout {
+  padding: 14px 16px; background: var(--accent-soft);
+  border-radius: 8px; font-size: 13.5px; color: var(--ink);
+  line-height: 1.5; margin: 12px 0;
+}
+.callout strong { color: var(--accent); }
+
+/* Utility */
+.divider { height: 0.5px; background: var(--border-strong); margin: 20px 0; }
+.text-muted { color: var(--muted); }
+.text-graphite { color: var(--graphite); }
+.text-accent { color: var(--accent); }
+.text-center { text-align: center; }
+.small { font-size: 12.5px; }
+.mt-lg { margin-top: 24px; }
+.mb-none { margin-bottom: 0; }
+
+/* Check-in card */
+.checkin-card { padding: 0; overflow: hidden; }
+.checkin-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 14px 18px 10px; border-bottom: 0.5px solid var(--border);
+}
+.checkin-title { font-family: var(--serif); font-weight: 500; font-size: 17px; }
+.checkin-score { font-family: var(--serif); font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--accent); letter-spacing: -0.01em; }
+.checkin-score small { font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 2px; }
+.check-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 18px; cursor: pointer; user-select: none;
+  border-bottom: 0.5px solid var(--border);
+  transition: background 0.12s;
+}
+.check-row:last-of-type { border-bottom: none; }
+.check-row:active { background: var(--surface-2); }
+.check-row input { position: absolute; opacity: 0; pointer-events: none; }
+.check-label { font-size: 14.5px; color: var(--ink); flex: 1; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.check-visual {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.check-visual svg { width: 14px; height: 14px; opacity: 0; stroke: var(--surface); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.check-row input:checked ~ .check-visual { background: var(--accent); border-color: var(--accent); }
+.check-row input:checked ~ .check-visual svg { opacity: 1; }
+.check-row.readonly { cursor: default; }
+.check-row.readonly:active { background: transparent; }
+/* Explicit hit/miss states for the saved view (avoids disabled-input rendering quirks) */
+.check-row.hit .check-visual { background: var(--accent); border-color: var(--accent); }
+.check-row.hit .check-visual svg { opacity: 1; }
+.check-row.miss .check-visual { background: var(--surface-2); border-color: var(--border-strong); }
+.check-row.miss .check-visual::before {
+  content: ''; width: 10px; height: 1.5px; background: var(--muted); border-radius: 1px;
+}
+.check-row.miss .check-label { color: var(--muted); text-decoration: line-through; }
+.checkin-saved-banner {
+  padding: 14px 18px; background: var(--success-soft); color: var(--success);
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 0.5px solid rgba(74,107,58,0.15);
+}
+.checkin-saved-banner strong { font-family: var(--serif); font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.checkin-actions { padding: 12px 18px 16px; }
+.checkin-actions button { width: 100%; }
+.streak-line {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 18px; background: var(--accent-soft);
+  font-size: 13px; color: var(--accent); font-weight: 500;
+}
+.streak-line strong { font-family: var(--serif); font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* Check-in history grid */
+.streak-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  margin-bottom: 16px;
+}
+.streak-stat { text-align: center; padding: 10px 8px; background: var(--surface-2); border-radius: 8px; }
+.streak-stat-num { font-family: var(--serif); font-size: 22px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.streak-stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; margin-top: 2px; }
+
+.checkin-grid {
+  display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px;
+  margin: 12px 0;
+}
+.checkin-dot {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--surface-2);
+  border: 0.5px solid var(--border);
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.checkin-dot:active { transform: scale(0.9); }
+.checkin-dot[data-score="0"][data-logged="false"] { background: var(--surface-2); border: 0.5px solid var(--border); }
+.checkin-dot[data-score="0"][data-logged="true"] { background: var(--surface); border: 0.5px solid var(--border-strong); }
+.checkin-dot[data-score="0"][data-logged="true"]::before {
+  content: ''; position: absolute; top: 50%; left: 25%; right: 25%;
+  height: 1.5px; background: var(--muted); transform: translateY(-50%); border-radius: 1px;
+}
+.checkin-dot[data-score="1"] { background: #F5D5DA; border-color: #F5D5DA; }
+.checkin-dot[data-score="2"] { background: #EDBAC2; border-color: #EDBAC2; }
+.checkin-dot[data-score="3"] { background: #D48A99; border-color: #D48A99; }
+.checkin-dot[data-score="4"] { background: #A85566; border-color: #A85566; }
+.checkin-dot[data-score="5"] { background: var(--accent); border-color: var(--accent); }
+.checkin-dot[data-today="true"] { box-shadow: 0 0 0 1.5px var(--ink); }
+
+.checkin-legend {
+  display: flex; align-items: center; gap: 8px; justify-content: center;
+  font-size: 11px; color: var(--muted); margin-top: 10px;
+}
+.checkin-legend-dots { display: flex; gap: 2px; }
+.checkin-legend-dots span { width: 12px; height: 12px; border-radius: 3px; }
+
+/* Edit modal */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(28, 25, 23, 0.55);
+  z-index: 100;
+  display: none;
+  align-items: flex-end; justify-content: center;
+  padding: 0;
+}
+.modal-backdrop.open { display: flex; animation: fadein 0.15s ease-out; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  background: var(--bg);
+  border-radius: 16px 16px 0 0;
+  width: 100%; max-width: 500px;
+  max-height: 88vh; overflow-y: auto;
+  animation: slideup 0.22s ease-out;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@keyframes slideup { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 20px 12px;
+  border-bottom: 0.5px solid var(--border);
+  position: sticky; top: 0; background: var(--bg); z-index: 1;
+}
+.modal-title {
+  font-family: var(--serif); font-weight: 500; font-size: 18px;
+  color: var(--ink); letter-spacing: -0.01em;
+}
+.modal-close {
+  background: none; border: none; font-size: 26px; color: var(--muted);
+  cursor: pointer; padding: 4px 8px; line-height: 1;
+}
+.modal-body { padding: 4px 0; }
+.modal-footer {
+  padding: 12px 20px 20px;
+  display: flex; gap: 10px; justify-content: space-between;
+  border-top: 0.5px solid var(--border);
+  background: var(--bg);
+}
+.modal-footer button { flex: 1; margin: 0; }
+.modal-footer .danger {
+  background: none; color: var(--danger); border: 0.5px solid var(--danger);
+  border-radius: 8px; padding: 10px 14px;
+  font-family: var(--sans); font-size: 13.5px; font-weight: 500;
+  cursor: pointer;
+}
+.modal-hint {
+  padding: 10px 20px 0; font-size: 12px; color: var(--muted); font-style: italic;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-row">
+    <div class="brand">
+      <div class="brand-mark">E</div>
+      <div class="brand-name">My <em>plan</em></div>
+    </div>
+    <div class="day-count">Day <span id="dayCounter">1</span> · <span id="todayDate"></span></div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ TODAY ============ -->
+<section id="today" class="section active">
+  <div class="today-hero">
+    <div class="eyebrow">Reference · not motivation</div>
+    <h1>Today's the <em>whole</em> plan.</h1>
+    <p class="lede" style="margin-top:10px">Not the week. Not December. Just what happens between waking up and putting your phone across the room.</p>
+  </div>
+
+  <h3 class="first">Today's non-negotiables</h3>
+  <div class="grid-2">
+    <div class="card tight">
+      <div class="card-label">Calories</div>
+      <div class="card-num">1,800<small>kcal</small></div>
+      <div class="card-sub">Floor: 1,400</div>
+    </div>
+    <div class="card tight">
+      <div class="card-label">Protein</div>
+      <div class="card-num">140<small>g</small></div>
+      <div class="card-sub">Every meal has some</div>
+    </div>
+    <div class="card tight">
+      <div class="card-label">Steps floor</div>
+      <div class="card-num">4,000<small>+</small></div>
+      <div class="card-sub">Grows monthly</div>
+    </div>
+    <div class="card tight">
+      <div class="card-label">Sleep</div>
+      <div class="card-num">7.5<small>hrs</small></div>
+      <div class="card-sub">Bed by 10:30</div>
+    </div>
+  </div>
+
+  <div class="next-up" id="nextUpBox">
+    <div class="next-up-mark">›</div>
+    <div class="next-up-body">
+      <div class="next-up-label">Next up</div>
+      <div class="next-up-what" id="nextUpWhat">Loading…</div>
+    </div>
+    <div class="next-up-when" id="nextUpWhen"></div>
+  </div>
+
+  <h3>Tonight's check-in</h3>
+  <div class="card checkin-card" id="todayCheckin">
+    <!-- rendered by JS -->
+  </div>
+
+  <h3>The three that must be true today</h3>
+  <div class="card">
+    <div class="rule" style="border:none; padding: 8px 0;">
+      <span class="rule-num">1</span>
+      <span class="rule-text"><strong>Hit protein</strong> — 130g minimum. If you're behind by evening, whey shake fills the gap.</span>
+    </div>
+    <div class="rule" style="padding: 8px 0;">
+      <span class="rule-num">2</span>
+      <span class="rule-text"><strong>Log intake</strong> — even roughly. The point is awareness, not accuracy.</span>
+    </div>
+    <div class="rule" style="border:none; padding: 8px 0;">
+      <span class="rule-num">3</span>
+      <span class="rule-text"><strong>Move</strong> — gym, 4k steps, or a 30-min walk. One counts.</span>
+    </div>
+  </div>
+
+  <div class="signature">
+    <div class="signature-text" id="dailyReminder">You're becoming someone whose default behaviors produce leanness. The scale follows.</div>
+    <div class="signature-attr">— reminder</div>
+  </div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section id="plan" class="section">
+  <div class="eyebrow">Every day</div>
+  <h1>The daily <em>rhythm</em></h1>
+  <p class="lede" style="margin-top:10px">Timings built around your office. Not the other way around.</p>
+
+  <h3>Schedule</h3>
+  <div class="table-card">
+    <table>
+      <tbody>
+        <tr><td class="time">7:45 AM</td><td>Wake · 500ml water</td></tr>
+        <tr><td class="time">8:15 AM</td><td>Soaked almonds (6-8) + soaked raisins (8-10) + beetroot juice</td></tr>
+        <tr><td class="time">9:00 AM</td><td>Seeds laddu + 1 amla</td></tr>
+        <tr><td class="time">9:30 AM</td><td>Breakfast · office</td></tr>
+        <tr><td class="time">12:00 PM</td><td>Buttermilk + fruit</td></tr>
+        <tr><td class="time">2:00 PM</td><td>Lunch · office</td></tr>
+        <tr><td class="time">2:45 PM</td><td>15-min walk</td></tr>
+        <tr><td class="time">5:00 PM</td><td>Coffee + 150ml milk + sugar-free + chana/sprouts/boiled egg</td></tr>
+        <tr><td class="time">7:30 PM</td><td>Banana OR 2 dates + 5 almonds · pre-workout</td></tr>
+        <tr><td class="time">8:00 PM</td><td>Gym (Mon-Sat)</td></tr>
+        <tr><td class="time">9:45 PM</td><td>Dinner (no milk — got it at 5 PM)</td></tr>
+        <tr><td class="time">10:15 PM</td><td>Walk with partner</td></tr>
+        <tr><td class="time">10:30 PM</td><td>Bedtime alarm · phone away</td></tr>
+        <tr><td class="time">11:00 PM</td><td>Asleep</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Meal-by-meal targets</h3>
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr><th>Meal</th><th>Protein</th><th>What to include</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="dim">8:15 AM</td><td class="num">2g</td><td class="dim">5 soaked almonds + 10 soaked raisins + 100ml fresh beetroot juice</td></tr>
+        <tr><td class="dim">9 AM laddu</td><td class="num">6g</td><td class="dim">Seeds laddu (dates-sweetened) + 1 amla</td></tr>
+        <tr><td class="dim">9:30 breakfast</td><td class="num">32g</td><td class="dim">4 egg whites + 2 whole eggs + 1 chapati + sabzi</td></tr>
+        <tr><td class="dim">12 buttermilk</td><td class="num">6g</td><td class="dim">200ml buttermilk + 1 fruit (apple, papaya, guava)</td></tr>
+        <tr><td class="dim">2 PM lunch</td><td class="num">42g</td><td class="dim">3 egg whites + 2 whole eggs + 1 cup dal + 100g curd + sabzi + 3/4 cup rice OR 2 chapati</td></tr>
+        <tr><td class="dim">5 PM bridge</td><td class="num">12g</td><td class="dim">Coffee + 150ml toned milk + 1 sugar-free + food anchor (chana/sprouts/egg)</td></tr>
+        <tr><td class="dim">7:30 pre-gym</td><td class="num">1-2g</td><td class="dim">Banana most days · on heavy days: 2 dates + 3 almonds</td></tr>
+        <tr><td class="dim">9:45 dinner</td><td class="num">45g</td><td class="dim">150g chicken/paneer/fish + veg + optional 1 chapati (no milk — had it at 5 PM)</td></tr>
+        <tr><td class="num" style="color:var(--accent)"><strong>Total</strong></td><td class="num" style="color:var(--accent)"><strong>~146g</strong></td><td class="dim">Comfortable margin above your 140g target</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>Protein math holds:</strong> 4W+2E eggs at breakfast, 3W+2E at lunch, milk in evening coffee, protein at dinner — you hit ~146g without needing whey. The 5 PM food anchor (chana/sprouts/egg) is non-negotiable — coffee alone is not the snack.
+  </div>
+
+  <h2>5 PM: coffee + food anchor <em style="font-style: italic; color: var(--accent); font-weight: 400;">— both</em></h2>
+  <p class="small text-graphite mb-none">Coffee with 150ml toned milk + 1 sugar-free sachet (stevia preferred) is your milk source for the day. The food anchor is separate — do not skip it thinking coffee is enough.</p>
+
+  <div style="margin-top: 14px;">
+    <div class="snack-item">
+      <div class="snack-name">Roasted chana / makhana (30g pouch)</div>
+      <div class="snack-detail">Default option. Keep 5-6 pouches in desk · ~10g protein · ~150 kcal</div>
+    </div>
+    <div class="snack-item">
+      <div class="snack-name">Sprouts salad (dabba from home)</div>
+      <div class="snack-detail">1 bowl moong sprouts + tomato + onion + lemon · ~15g protein · ~180 kcal</div>
+    </div>
+    <div class="snack-item">
+      <div class="snack-name">1 boiled egg + 1 fruit</div>
+      <div class="snack-detail">Boil in morning, carry in dabba · ~7g protein · ~170 kcal</div>
+    </div>
+    <div class="snack-item">
+      <div class="snack-name">15 cashews + fruit (occasional)</div>
+      <div class="snack-detail">When bored of chana · ~5g protein · ~180 kcal</div>
+    </div>
+    <div class="snack-item">
+      <div class="snack-name">Fallback: just the coffee + a fruit</div>
+      <div class="snack-detail">Only if truly nothing else available · low protein · ~130 kcal</div>
+    </div>
+  </div>
+
+  <div class="callout" style="background: var(--warning-soft); color: var(--warning); margin-top: 16px;">
+    <strong>Sugar-free brands:</strong> Sugar Free Green (stevia-based) is the cleanest choice — plant-derived, minimal aftertaste with coffee. Sucralose (Sugar Free Natura) is also safe but may cause mild bloating for some. 1-2 sachets a day is fine either way.
+  </div>
+
+  <h2>Monthly targets</h2>
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr><th>Month</th><th>Cal</th><th>Steps</th><th>End wt.</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Jul-Aug</td><td class="num">1,900</td><td class="num">4,000</td><td class="num">~80</td></tr>
+        <tr><td>Aug-Sep</td><td class="num">1,800</td><td class="num">6,000</td><td class="num">~78</td></tr>
+        <tr><td>Sep-Oct</td><td class="num">1,800</td><td class="num">7,500</td><td class="num">~76</td></tr>
+        <tr><td>Oct-Nov</td><td class="num">1,750</td><td class="num">7,500</td><td class="num">~75</td></tr>
+        <tr><td>Nov-Dec</td><td class="num">1,700</td><td class="num">8,000</td><td class="num">~74</td></tr>
+        <tr><td class="text-accent"><strong>By Dec</strong></td><td class="num text-accent"><strong>1,700</strong></td><td class="num text-accent"><strong>8,000</strong></td><td class="num text-accent"><strong>~73</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Eating out template</h2>
+  <div class="card">
+    <div style="margin-bottom: 12px;">
+      <div style="font-family: var(--serif); font-size: 15px; font-weight: 500; color: var(--accent);">Order first.</div>
+      <div class="small text-graphite">Before your partner. Anchors your choice.</div>
+    </div>
+    <div style="margin-bottom: 12px;">
+      <div style="font-family: var(--serif); font-size: 15px; font-weight: 500; color: var(--accent);">Protein starter, always.</div>
+      <div class="small text-graphite">Tandoori, tikka, kebab, grilled fish.</div>
+    </div>
+    <div style="margin-bottom: 12px;">
+      <div style="font-family: var(--serif); font-size: 15px; font-weight: 500; color: var(--accent);">One indulgence only.</div>
+      <div class="small text-graphite">Dessert OR heavy main OR drink. Not all three.</div>
+    </div>
+    <div>
+      <div style="font-family: var(--serif); font-size: 15px; font-weight: 500; color: var(--accent);">Skip by default.</div>
+      <div class="small text-graphite">Naan, paratha, fried starters, cream curries, sugary drinks.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRAIN ============ -->
+<section id="train" class="section">
+  <div class="eyebrow">Six days a week</div>
+  <h1>The <em>training</em> plan</h1>
+  <p class="lede" style="margin-top:10px">Two versions. Mine — recovery-aware. His — original card. Both work with your gym.</p>
+
+  <div class="segmented" style="margin-top: 20px;">
+    <button class="active" onclick="switchPlan('mine')">My version</button>
+    <button onclick="switchPlan('trainer')">Trainer's card</button>
+  </div>
+
+  <!-- MY PLAN -->
+  <div id="planMine">
+    <div class="callout" style="margin-top: 0;">
+      <strong>Why this version:</strong> keeps the intent of your trainer's plan but adds a mid-week active-recovery day (Wed) and splits legs into heavy + glute-focused. Every session — write down weight lifted.
+    </div>
+
+    <!-- Monday -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="font-family: var(--serif); font-size: 18px; font-weight: 500;">Monday <span style="color:var(--muted); font-size:13px; font-family: var(--sans); font-weight:400; margin-left:6px;">lower body</span></div>
+        <span class="badge badge-heavy">heavy</span>
+      </div>
+      <div class="exercise-line"><span class="ex-name">Deadlift or BB Squat</span><span class="ex-scheme">3 × 8-10</span></div>
+      <div class="exercise-line"><span class="ex-name">Romanian Deadlift</span><span class="ex-scheme">3 × 10</span></div>
+      <div class="exercise-line"><span class="ex-name">Leg press</span><span class="ex-scheme">3 × 10-12</span></div>
+      <div class="exercise-line"><span class="ex-name">Hip thrust</span><span class="ex-scheme">3 × 10-12</span></div>
+      <div class="exercise-line"><span class="ex-name">Hamstring curl</span><span class="ex-scheme">3 × 12</span></div>
+      <div class="exercise-line"><span class="ex-name">Calf raise</span><span class="ex-scheme">3 × 15</span></div>
+    </div>
+
+    <!-- Tuesday -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="font-family: var(--serif); font-size: 18px; font-weight: 500;">Tuesday <span style="color:var(--muted); font-size:13px; font-family: var(--sans); font-weight:400; margin-left:6px;">upper push</span></div>
+        <span class="badge badge-heavy">heavy</span>
+      </div>
+      <div class="exercise-line"><span class="ex-name">Incline DB press</span><span class="ex-scheme">3 × 8-10</span></div>
+      <div class="exercise-line"><span class="ex-name">Machine chest press</span><span class="ex-scheme">3 × 10-12</span></div>
+      <div class="exercise-line"><span class="ex-name">DB shoulder press</span><span class="ex-scheme">3 × 10</span></div>
+      <div class="exercise-line"><span class="ex-name">Lateral raise</span><span class="ex-scheme">3 × 12-15</span></div>
+      <div class="exercise-line"><span class="ex-name">Tricep pushdown</span><span class="ex-scheme">3 × 12</span></div>
+      <div class="exercise-line"><span class="ex-name">Overhead tricep ext</span><span class="ex-scheme">3 × 12</span></div>
+    </div>
+
+    <!-- Wednesday -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="font-family: var(--serif); font-size: 18px; font-weight: 500;">Wednesday <span style="color:var(--muted); font-size:13px; font-family: var(--sans); font-weight:400; margin-left:6px;">recovery + core</span></div>
+        <span class="badge badge-light">light</span>
+      </div>
+      <div class="exercise-line"><span class="ex-name">Incline treadmill walk</span><span class="ex-scheme">20-25 min</span></div>
+      <div class="exercise-line"><span class="ex-name">Easy cycle or row</span><span class="ex-scheme">10 min</span></div>
+      <div class="exercise-line"><span class="ex-name">Plank</span><span class="ex-scheme">3 × 30-60s</span></div>
+      <div class="exercise-line"><span class="ex-name">Bird dog</span><span class="ex-scheme">3 × 12/side</span></div>
+      <div class="exercise-line"><span class="ex-name">Dead bug</span><span class="ex-scheme">3 × 12/side</span></div>
+      <div class="exercise-line"><span class="ex-name">Full-body mobility</span><span class="ex-scheme">10 min</span></div>
+      <div class="small text-graphite" style="margin-top:10px;">Should leave you feeling <em>better</em>, not destroyed. This is what makes 6 days sustainable.</div>
+    </div>
+
+    <!-- Thursday -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="font-family: var(--serif); font-size: 18px; font-weight: 500;">Thursday <span style="color:var(--muted); font-size:13px; font-family: var(--sans); font-weight:400; margin-left:6px;">upper pull</span></div>
+        <span class="badge badge-heavy">heavy</span>
+      </div>
+      <div class="exercise-line"><span class="ex-name">Lat pulldown</span><span class="ex-scheme">3 × 8-10</span></div>
+      <div class="exercise-line"><span class="ex-name">Seated cable row</span><span class="ex-scheme">3 × 10</span></div>
+      <div class="exercise-line"><span class="ex-name">T-bar or DB row</span><span class="ex-scheme">3 × 10-12</span></div>
+      <div class="exercise-line"><span class="ex-name">Face pull</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">DB bicep curl</span><span class="ex-scheme">3 × 10-12</span></div>
+      <div class="exercise-line"><span class="ex-name">Hammer curl</span><span class="ex-scheme">3 × 12</span></div>
+    </div>
+
+    <!-- Friday -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="font-family: var(--serif); font-size: 18px; font-weight: 500;">Friday <span style="color:var(--muted); font-size:13px; font-family: var(--sans); font-weight:400; margin-left:6px;">glute + hamstring</span></div>
+        <span class="badge badge-mod">moderate</span>
+      </div>
+      <div class="exercise-line"><span class="ex-name">DB Romanian deadlift</span><span class="ex-scheme">3 × 10</span></div>
+      <div class="exercise-line"><span class="ex-name">Bulgarian split squat</span><span class="ex-scheme">3 × 8/leg</span></div>
+      <div class="exercise-line"><span class="ex-name">Hip thrust (higher rep)</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">Cable glute kickback</span><span class="ex-scheme">3 × 12/leg</span></div>
+      <div class="exercise-line"><span class="ex-name">Hamstring curl</span><span class="ex-scheme">3 × 12</span></div>
+      <div class="exercise-line"><span class="ex-name">Weighted fire hydrants</span><span class="ex-scheme">3 × 15/side</span></div>
+    </div>
+
+    <!-- Saturday -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="font-family: var(--serif); font-size: 18px; font-weight: 500;">Saturday <span style="color:var(--muted); font-size:13px; font-family: var(--sans); font-weight:400; margin-left:6px;">full body</span></div>
+        <span class="badge badge-mod">moderate</span>
+      </div>
+      <div class="exercise-line"><span class="ex-name">Goblet squat</span><span class="ex-scheme">3 × 12</span></div>
+      <div class="exercise-line"><span class="ex-name">DB row</span><span class="ex-scheme">3 × 10</span></div>
+      <div class="exercise-line"><span class="ex-name">DB push press</span><span class="ex-scheme">3 × 10</span></div>
+      <div class="exercise-line"><span class="ex-name">KB swing</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">Farmer carry</span><span class="ex-scheme">3 × 30m</span></div>
+      <div class="exercise-line"><span class="ex-name">Optional bike/rope finisher</span><span class="ex-scheme">10 min</span></div>
+    </div>
+
+    <!-- Sunday -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="font-family: var(--serif); font-size: 18px; font-weight: 500;">Sunday <span style="color:var(--muted); font-size:13px; font-family: var(--sans); font-weight:400; margin-left:6px;">forced rest</span></div>
+        <span class="badge badge-off">off</span>
+      </div>
+      <div class="rest-note">30-min walk with partner. That's it. This is the day the identity cements — doing something on your off day is what separates a gym-goer from someone whose life includes movement.</div>
+    </div>
+  </div>
+
+  <!-- TRAINER PLAN -->
+  <div id="planTrainer" style="display:none">
+    <div class="callout" style="margin-top: 0;">
+      <strong>Trainer's card:</strong> 01/07/2026 – 31/08/2026. From MultiFit. Warmup: dynamic stretches + treadmill/cycling/rowing, 10 min each. Cooldown: cobra, child pose, butterfly, world's greatest stretch.
+    </div>
+
+    <div class="card">
+      <div style="font-family: var(--serif); font-size: 18px; font-weight: 500; margin-bottom: 10px;">Monday <span style="color:var(--muted); font-size:13px; font-family: var(--sans); font-weight:400;">SBC</span></div>
+      <div class="exercise-line"><span class="ex-name">Conventional deadlift</span><span class="ex-scheme">3 × 8-15</span></div>
+      <div class="exercise-line"><span class="ex-name">BB clean</span><span class="ex-scheme">3 × 8-12</span></div>
+      <div class="exercise-line"><span class="ex-name">BB jerk</span><span class="ex-scheme">3 × 8-12</span></div>
+      <div class="exercise-line"><span class="ex-name">BB bent-over rows</span><span class="ex-scheme">3 × 8-15</span></div>
+      <div class="exercise-line"><span class="ex-name">KB reverse lunge to knee drive</span><span class="ex-scheme">3 × 8-15</span></div>
+      <div class="exercise-line"><span class="ex-name">BB box step-ups</span><span class="ex-scheme">3 × 8-15</span></div>
+      <div class="exercise-line"><span class="ex-name">Bear crawl hold w/ twist ball</span><span class="ex-scheme">3 × 8-15</span></div>
+      <div class="exercise-line"><span class="ex-name">BB roller abs</span><span class="ex-scheme">3 × 8-15</span></div>
+    </div>
+
+    <div class="card">
+      <div style="font-family: var(--serif); font-size: 18px; font-weight: 500; margin-bottom: 10px;">Tuesday <span style="color:var(--muted); font-size:13px; font-family: var(--sans); font-weight:400;">upper body pull</span></div>
+      <div class="exercise-line"><span class="ex-name">Machine lat pulldown</span><span class="ex-scheme">3 × 8-12</span></div>
+      <div class="exercise-line"><span class="ex-name">T-bar machine rows</span><span class="ex-scheme">3 × 8-12</span></div>
+      <div class="exercise-line"><span class="ex-name">KB gorilla rows</span><span class="ex-scheme">3 × 8-12</span></div>
+      <div class="exercise-line"><span class="ex-name">Weighted hyperextension</span><span class="ex-scheme">3 × 8-12</span></div>
+      <div class="exercise-line"><span class="ex-name">Machine seated rows</span><span class="ex-scheme">3 × 8-12</span></div>
+      <div class="exercise-line"><span class="ex-name">Barbell bicep curls</span><span class="ex-scheme">3 × 8-12</span></div>
+      <div class="exercise-line"><span class="ex-name">Cable rope hammer curls</span><span class="ex-scheme">3 × 8-12</span></div>
+      <div class="exercise-line"><span class="ex-name">DB concentration curls</span><span class="ex-scheme">3 × 8-12</span></div>
+    </div>
+
+    <div class="card">
+      <div style="font-family: var(--serif); font-size: 18px; font-weight: 500; margin-bottom: 10px;">Wednesday <span style="color:var(--muted); font-size:13px; font-family: var(--sans); font-weight:400;">HIIT + abs</span></div>
+      <div class="exercise-line"><span class="ex-name">DB devil press</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">Plate ground to overhead press</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">Mountain climber walk</span><span class="ex-scheme">3 × 1 lap</span></div>
+      <div class="exercise-line"><span class="ex-name">Bear walk</span><span class="ex-scheme">3 × 1 lap</span></div>
+      <div class="exercise-line"><span class="ex-name">Battle rope waves</span><span class="ex-scheme">3 × 1 min</span></div>
+      <div class="exercise-line"><span class="ex-name">KB swings (8-12kg)</span><span class="ex-scheme">3 × 25</span></div>
+      <div class="exercise-line"><span class="ex-name">Plate Russian twist</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">Bird dog / dead bug</span><span class="ex-scheme">3 × 15</span></div>
+    </div>
+
+    <div class="card">
+      <div style="font-family: var(--serif); font-size: 18px; font-weight: 500; margin-bottom: 10px;">Thursday <span style="color:var(--muted); font-size:13px; font-family: var(--sans); font-weight:400;">lower body</span></div>
+      <div class="exercise-line"><span class="ex-name">BB squats (pulses)</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">Machine leg extension</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">Machine leg press</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">DB sumo squats on stepper</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">Machine hamstring curls</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">BB hip thrust</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">Weighted fire hydrants</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">Single-leg calf raise</span><span class="ex-scheme">3 × 15</span></div>
+    </div>
+
+    <div class="card">
+      <div style="font-family: var(--serif); font-size: 18px; font-weight: 500; margin-bottom: 10px;">Friday <span style="color:var(--muted); font-size:13px; font-family: var(--sans); font-weight:400;">upper body push</span></div>
+      <div class="exercise-line"><span class="ex-name">Single-arm chest flat press</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">DB incline chest press</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">Cable cross decline flys</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">BB military press</span><span class="ex-scheme">3 × 12-15</span></div>
+      <div class="exercise-line"><span class="ex-name">Plate halo rotation</span><span class="ex-scheme">3 × 12-15</span></div>
+      <div class="exercise-line"><span class="ex-name">DB front-to-side raises</span><span class="ex-scheme">3 × 12-15</span></div>
+      <div class="exercise-line"><span class="ex-name">Cable single-arm overhead ext</span><span class="ex-scheme">3 × 12-15</span></div>
+      <div class="exercise-line"><span class="ex-name">Cable rope pushdown</span><span class="ex-scheme">3 × 12-15</span></div>
+    </div>
+
+    <div class="card">
+      <div style="font-family: var(--serif); font-size: 18px; font-weight: 500; margin-bottom: 10px;">Saturday <span style="color:var(--muted); font-size:13px; font-family: var(--sans); font-weight:400;">full body</span></div>
+      <div class="exercise-line"><span class="ex-name">DB thrusters</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">DB snatch</span><span class="ex-scheme">3 × 12-15</span></div>
+      <div class="exercise-line"><span class="ex-name">Bear hold DB rows</span><span class="ex-scheme">3 × 10-15</span></div>
+      <div class="exercise-line"><span class="ex-name">DB RDL to upright rows</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">DB front rack reverse lunges</span><span class="ex-scheme">3 × 15</span></div>
+      <div class="exercise-line"><span class="ex-name">Sledge push heavy</span><span class="ex-scheme">3 × 1 lap</span></div>
+      <div class="exercise-line"><span class="ex-name">Tyre sledge / flip</span><span class="ex-scheme">3 × 1 lap</span></div>
+      <div class="exercise-line"><span class="ex-name">Jack knife / V-ups</span><span class="ex-scheme">3 × 12-15</span></div>
+    </div>
+
+    <div class="callout" style="background: var(--warning-soft); color: var(--warning);">
+      <strong>Body composition from card:</strong> BMI 32.1 · Body fat 38.3% · Sub-fat 26.7 · SMM 26.1 · Body age 51 · Visceral fat 17 · RM 1,678. These are the numbers we're moving. Retest in Sep-Oct.
+    </div>
+  </div>
+</section>
+
+<!-- ============ RULES ============ -->
+<section id="rules" class="section">
+  <div class="eyebrow">Non-negotiables</div>
+  <h1>Rules that don't <em>bend</em></h1>
+  <p class="lede" style="margin-top:10px">Ten. In order. If you're rationalising against one, you're the reason it exists.</p>
+
+  <div class="card mt-lg">
+    <div class="rule"><span class="rule-num">1</span><span class="rule-text">Never go below 1,400 kcal in a day. Undereating causes bingeing.</span></div>
+    <div class="rule"><span class="rule-num">2</span><span class="rule-text">Never skip protein at any meal.</span></div>
+    <div class="rule"><span class="rule-num">3</span><span class="rule-text">Never stop logging for more than 2 days. Rough log beats no log.</span></div>
+    <div class="rule"><span class="rule-num">4</span><span class="rule-text">Never end a bad week with a "Monday restart." Only the next meal.</span></div>
+    <div class="rule"><span class="rule-num">5</span><span class="rule-text">Never do a full cheat day. Cheat meals only.</span></div>
+    <div class="rule"><span class="rule-num">6</span><span class="rule-text">Never train more than 4 days consecutively without a light or rest day.</span></div>
+    <div class="rule"><span class="rule-num">7</span><span class="rule-text">Never react to a single-day scale reading. Weekly averages only.</span></div>
+    <div class="rule"><span class="rule-num">8</span><span class="rule-text">Never diet for a single event. Every effort is for the year.</span></div>
+    <div class="rule"><span class="rule-num">9</span><span class="rule-text">Phone across the room by 11:00 PM. Every night.</span></div>
+    <div class="rule"><span class="rule-num">10</span><span class="rule-text">Write down every weight lifted at every gym session.</span></div>
+  </div>
+
+  <h2>When you miss</h2>
+  <div class="card">
+    <div class="missed-item">
+      <div class="missed-title">Missed one workout</div>
+      <div class="missed-body">Do the next scheduled one. Do not make up. No punishment session.</div>
+    </div>
+    <div class="missed-item">
+      <div class="missed-title">Missed one day of tracking</div>
+      <div class="missed-body">Estimate roughly. Move on. Do not undereat the next day.</div>
+    </div>
+    <div class="missed-item">
+      <div class="missed-title">One overeating day</div>
+      <div class="missed-body">The next meal is normal. Not next Monday. The next meal.</div>
+    </div>
+    <div class="missed-item">
+      <div class="missed-title">Missed one week entirely</div>
+      <div class="missed-body">Weigh Monday. Resume Month 1 targets. Zero making up.</div>
+    </div>
+    <div class="missed-item">
+      <div class="missed-title">Missed one month</div>
+      <div class="missed-body">Same as above. Zero guilt. The system is built to survive this.</div>
+    </div>
+    <div class="missed-item">
+      <div class="missed-title">Travel / vacation</div>
+      <div class="missed-body">Protein at every meal. 6,000-step floor. Rough log. No gym expected.</div>
+    </div>
+    <div class="missed-item">
+      <div class="missed-title">Period week</div>
+      <div class="missed-body">Add 150 kcal if hunger spikes. Lighter training days 1-2 is fine. Water weight is not fat.</div>
+    </div>
+  </div>
+
+  <h2>Cycle phases <em style="font-style:italic; color:var(--accent); font-weight:400;">— what to expect</em></h2>
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr><th>Phase</th><th>Days</th><th>What to do</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="dim">Menstrual</td><td class="num">1-5</td><td class="dim">Lighter training OK. Iron-rich food. Water weight not fat.</td></tr>
+        <tr><td class="dim">Follicular</td><td class="num">6-13</td><td class="dim"><strong>Push training hardest.</strong> Best PRs, best mood, easiest deficit.</td></tr>
+        <tr><td class="dim">Ovulation</td><td class="num">14-16</td><td class="dim">Strong training still. Slight appetite change possible.</td></tr>
+        <tr><td class="dim">Luteal</td><td class="num">17-28</td><td class="dim"><strong>Cravings + hunger peak.</strong> BMR up ~150 cal, add it if needed.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ LOG ============ -->
+<section id="log" class="section">
+  <div class="eyebrow">Track</div>
+  <h1>Weight <em>log</em></h1>
+  <p class="lede" style="margin-top:10px">Weekly averages beat daily readings. Log every weekday morning.</p>
+
+  <h3 class="first" style="margin-top: 20px;">Daily check-in streak</h3>
+  <div class="card">
+    <div class="streak-stats">
+      <div class="streak-stat">
+        <div class="streak-stat-num" id="statCurrent">0</div>
+        <div class="streak-stat-label">Current</div>
+      </div>
+      <div class="streak-stat">
+        <div class="streak-stat-num" id="statBest">0</div>
+        <div class="streak-stat-label">Best</div>
+      </div>
+      <div class="streak-stat">
+        <div class="streak-stat-num" id="statMonth">0<small style="font-size:13px; color:var(--muted); font-weight:400;">/30</small></div>
+        <div class="streak-stat-label">This month</div>
+      </div>
+    </div>
+    <div class="checkin-grid" id="checkinGrid"></div>
+    <div style="text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 4px; font-style: italic;">Tap any day to add or edit</div>
+    <div class="checkin-legend">
+      <span>0/5</span>
+      <div class="checkin-legend-dots">
+        <span style="background: var(--surface); border: 0.5px solid var(--border-strong); position: relative;"><span style="position:absolute; top:50%; left:25%; right:25%; height:1.5px; background:var(--muted); transform:translateY(-50%); border-radius:1px;"></span></span>
+        <span style="background: #F5D5DA;"></span>
+        <span style="background: #EDBAC2;"></span>
+        <span style="background: #D48A99;"></span>
+        <span style="background: #A85566;"></span>
+        <span style="background: var(--accent);"></span>
+      </div>
+      <span>5/5</span>
+    </div>
+  </div>
+
+  <h3>Weight trend</h3>
+  <div class="chart-wrap">
+    <div id="chartContainer">
+      <div class="chart-empty">No weight entries yet. Add one below to start.</div>
+    </div>
+  </div>
+
+  <h3>Add a weigh-in</h3>
+  <div class="card">
+    <div class="form-grid">
+      <div class="form-row">
+        <label for="wDate">Date</label>
+        <input type="date" id="wDate">
+      </div>
+      <div class="form-row">
+        <label for="wKg">Weight (kg)</label>
+        <input type="number" step="0.1" id="wKg" placeholder="76.4">
+      </div>
+    </div>
+    <button class="primary" onclick="addWeight()">Save weigh-in</button>
+  </div>
+
+  <h3>History</h3>
+  <div class="card" id="historyBox">
+    <div class="chart-empty" style="padding: 20px;">Nothing logged yet.</div>
+  </div>
+
+  <h2>Sunday review</h2>
+  <p class="small text-graphite mb-none">10 minutes. Not "did I lose weight?" — those four questions.</p>
+
+  <div class="card mt-lg">
+    <div class="form-row">
+      <label>Days logged (target 6-7)</label>
+      <input type="number" id="rLogged" min="0" max="7" placeholder="e.g. 5">
+    </div>
+    <div class="form-row">
+      <label>Gym sessions (target 6)</label>
+      <input type="number" id="rGym" min="0" max="7" placeholder="e.g. 5">
+    </div>
+    <div class="form-grid">
+      <div class="form-row">
+        <label>Avg steps</label>
+        <input type="number" id="rSteps" placeholder="e.g. 5200">
+      </div>
+      <div class="form-row">
+        <label>Avg sleep (hrs)</label>
+        <input type="number" step="0.1" id="rSleep" placeholder="e.g. 6.8">
+      </div>
+    </div>
+    <div class="form-row">
+      <label>Weekly avg weight</label>
+      <input type="number" step="0.1" id="rWeight" placeholder="e.g. 79.2">
+    </div>
+    <div class="form-row">
+      <label>One thing that went sideways</label>
+      <textarea id="rSideways" placeholder="Skipped Thu workout after a rough day…"></textarea>
+    </div>
+    <div class="form-row">
+      <label>Smallest fix for next week</label>
+      <textarea id="rFix" placeholder="Move Thu workout to Friday if I'm too tired…"></textarea>
+    </div>
+    <button class="primary" onclick="addReview()">Save weekly review</button>
+  </div>
+
+  <h3>Past reviews</h3>
+  <div id="reviewList">
+    <div class="card"><div class="chart-empty" style="padding: 20px;">No reviews yet.</div></div>
+  </div>
+
+  <div class="divider"></div>
+  <button class="secondary" onclick="exportData()" style="width:100%; margin-bottom: 10px;">Export data (JSON)</button>
+  <button class="secondary" onclick="resetData()" style="width:100%; color: var(--danger); border-color: var(--danger);">Reset everything</button>
+  <p class="small text-muted text-center" style="margin-top: 12px;">Data lives on this device only. Export before switching phones.</p>
+</section>
+
+</main>
+
+<nav class="bottomnav">
+  <button data-tab="today" class="active">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+    Today
+  </button>
+  <button data-tab="plan">
+    <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-3"/><path d="M8 3a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2M9 11l2 2 4-4"/></svg>
+    Plan
+  </button>
+  <button data-tab="train">
+    <svg viewBox="0 0 24 24"><path d="M6.5 6.5L4 4M17.5 17.5l2.5 2.5M20 4l-2.5 2.5M4 20l2.5-2.5M14 6l4 4M6 14l4 4M13.5 8.5l2 2M8.5 13.5l2 2"/><path d="M18 6l-1 1M6 18l1-1"/></svg>
+    Train
+  </button>
+  <button data-tab="rules">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg>
+    Rules
+  </button>
+  <button data-tab="log">
+    <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 4 5-5"/></svg>
+    Log
+  </button>
+</nav>
+
+<!-- Edit check-in modal -->
+<div class="modal-backdrop" id="editModal" onclick="closeEditModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title" id="modalDate">Edit day</div>
+      <button class="modal-close" onclick="closeEditModal()" aria-label="Close">×</button>
+    </div>
+    <div class="modal-hint" id="modalHint"></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="danger" onclick="deleteEditEntry()" id="modalDelete">Delete</button>
+      <button class="primary" onclick="saveEditModal()" style="margin-top:0">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ CONSTANTS ============
+const START_DATE = new Date('2026-07-07T00:00:00'); // Day 1 of plan
+const STORAGE_KEY = 'elakhiya_plan_v1';
+
+// Daily reminders (rotate)
+const REMINDERS = [
+  "You're becoming someone whose default behaviors produce leanness. The scale follows.",
+  "Missing one workout isn't failing. Skipping the next one is.",
+  "The best plan is the one you'll still be doing in month 8.",
+  "Weekend logging isn't optional — it's when the drift happens.",
+  "The system doesn't need motivation. That's the whole point.",
+  "Restrict, then binge. Or eat enough, then continue. Only one path is repeatable.",
+  "Protein first, then everything else.",
+  "Sleep is the biggest lever you're not pulling yet.",
+  "You've done this before. You know what works.",
+  "A B-minus day, 300 days a year, beats an A+ day 100 times.",
+  "There is no restart. There is only the next meal.",
+  "Steps are free deficit. Every one counts.",
+  "December is a checkpoint, not a destination.",
+  "The identity is: person who moves and eats protein. Everything else is detail."
+];
+
+// Daily schedule for "Next up" detection
+const SCHEDULE = [
+  { time: '07:45', label: 'Wake · 500ml water' },
+  { time: '08:15', label: 'Almonds + raisins + beetroot juice' },
+  { time: '09:00', label: 'Seeds laddu + amla' },
+  { time: '09:30', label: 'Breakfast (4W+2E eggs + chapati)' },
+  { time: '12:00', label: 'Buttermilk + fruit' },
+  { time: '14:00', label: 'Lunch (3W+2E eggs + dal + curd + sabzi)' },
+  { time: '14:45', label: '15-min walk' },
+  { time: '17:00', label: 'Coffee + milk + chana / sprouts / egg' },
+  { time: '19:30', label: 'Banana OR 2 dates + almonds' },
+  { time: '20:00', label: 'Gym' },
+  { time: '21:45', label: 'Dinner (protein + veg)' },
+  { time: '22:15', label: 'Walk with partner' },
+  { time: '22:30', label: 'Bedtime alarm · phone away' },
+  { time: '23:00', label: 'Sleep' }
+];
+
+// ============ STORAGE ============
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return {
+      weights: parsed.weights || [],
+      reviews: parsed.reviews || [],
+      checkins: parsed.checkins || []
+    };
+  } catch (e) {
+    return { weights: [], reviews: [], checkins: [] };
+  }
+}
+function saveData(data) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) { alert('Could not save. Storage full?'); }
+}
+let data = loadData();
+
+// ============ HEADER: DAY COUNT + DATE ============
+function updateHeader() {
+  const now = new Date();
+  const diffDays = Math.floor((now - START_DATE) / 86400000) + 1;
+  document.getElementById('dayCounter').textContent = diffDays > 0 ? diffDays : 1;
+  const opts = { month: 'short', day: 'numeric' };
+  document.getElementById('todayDate').textContent = now.toLocaleDateString('en-US', opts);
+}
+
+// ============ DAILY REMINDER ============
+function setReminder() {
+  const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+  document.getElementById('dailyReminder').textContent = REMINDERS[dayOfYear % REMINDERS.length];
+}
+
+// ============ NEXT UP ============
+function updateNextUp() {
+  const now = new Date();
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  let next = SCHEDULE.find(s => {
+    const [h, m] = s.time.split(':').map(Number);
+    return h * 60 + m > nowMin;
+  });
+  if (!next) next = SCHEDULE[0]; // tomorrow's first item
+  document.getElementById('nextUpWhat').textContent = next.label;
+  const [h, m] = next.time.split(':');
+  const h12 = ((+h + 11) % 12) + 1;
+  const ampm = +h < 12 ? 'AM' : 'PM';
+  document.getElementById('nextUpWhen').textContent = `${h12}:${m} ${ampm}`;
+}
+
+// ============ TABS ============
+document.querySelectorAll('nav.bottomnav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    document.querySelectorAll('nav.bottomnav button').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === target));
+    window.scrollTo(0, 0);
+  });
+});
+
+// ============ TRAIN PLAN SWITCH ============
+function switchPlan(which) {
+  document.querySelectorAll('#train .segmented button').forEach(b => {
+    b.classList.toggle('active', b.textContent.toLowerCase().includes(which === 'mine' ? 'my' : 'trainer'));
+  });
+  document.getElementById('planMine').style.display = which === 'mine' ? 'block' : 'none';
+  document.getElementById('planTrainer').style.display = which === 'trainer' ? 'block' : 'none';
+}
+
+// ============ WEIGHT LOG ============
+function addWeight() {
+  const dateEl = document.getElementById('wDate');
+  const kgEl = document.getElementById('wKg');
+  const date = dateEl.value;
+  const kg = parseFloat(kgEl.value);
+  if (!date || !kg || kg < 30 || kg > 200) { alert('Enter a valid date and weight.'); return; }
+  data.weights = data.weights.filter(w => w.date !== date); // replace same-day
+  data.weights.push({ date, kg });
+  data.weights.sort((a, b) => a.date.localeCompare(b.date));
+  saveData(data);
+  kgEl.value = '';
+  renderChart();
+  renderHistory();
+}
+
+function deleteWeight(date) {
+  if (!confirm('Delete this entry?')) return;
+  data.weights = data.weights.filter(w => w.date !== date);
+  saveData(data);
+  renderChart();
+  renderHistory();
+}
+
+function renderChart() {
+  const container = document.getElementById('chartContainer');
+  if (data.weights.length < 2) {
+    container.innerHTML = `<div class="chart-empty">${data.weights.length === 0 ? 'No weight entries yet. Add one below to start.' : 'One entry so far — add another to see the trend.'}</div>`;
+    return;
+  }
+  const w = 340, h = 180, pad = { l: 32, r: 12, t: 14, b: 22 };
+  const pts = data.weights.slice(-30); // last 30
+  const xs = pts.map(p => new Date(p.date).getTime());
+  const ys = pts.map(p => p.kg);
+  const xMin = Math.min(...xs), xMax = Math.max(...xs);
+  const yMin = Math.min(...ys) - 0.5, yMax = Math.max(...ys) + 0.5;
+  const xRange = xMax - xMin || 1;
+  const yRange = yMax - yMin || 1;
+  const scaleX = x => pad.l + ((x - xMin) / xRange) * (w - pad.l - pad.r);
+  const scaleY = y => pad.t + (1 - (y - yMin) / yRange) * (h - pad.t - pad.b);
+
+  const path = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${scaleX(new Date(p.date).getTime()).toFixed(1)} ${scaleY(p.kg).toFixed(1)}`).join(' ');
+  const area = path + ` L ${scaleX(xMax).toFixed(1)} ${(h - pad.b).toFixed(1)} L ${scaleX(xMin).toFixed(1)} ${(h - pad.b).toFixed(1)} Z`;
+
+  // Y ticks: 3 gridlines
+  const yTicks = [yMin, (yMin + yMax) / 2, yMax];
+
+  const dots = pts.map(p => `<circle cx="${scaleX(new Date(p.date).getTime()).toFixed(1)}" cy="${scaleY(p.kg).toFixed(1)}" r="3" fill="#7C2D3E" stroke="#FBF8EF" stroke-width="1.5"/>`).join('');
+
+  const gridLines = yTicks.map(y => `<line x1="${pad.l}" y1="${scaleY(y).toFixed(1)}" x2="${w - pad.r}" y2="${scaleY(y).toFixed(1)}" stroke="#E7DFD1" stroke-width="0.5"/>`).join('');
+  const yLabels = yTicks.map(y => `<text x="${pad.l - 6}" y="${scaleY(y) + 3}" font-family="Inter" font-size="10" fill="#A8A29E" text-anchor="end">${y.toFixed(1)}</text>`).join('');
+
+  // Start & end date labels
+  const fmtDate = d => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+  const first = pts[0], last = pts[pts.length - 1];
+  const delta = last.kg - first.kg;
+  const deltaStr = (delta > 0 ? '+' : '') + delta.toFixed(1) + ' kg';
+  const deltaColor = delta < 0 ? '#4A6B3A' : (delta > 0 ? '#8B3A2E' : '#57534E');
+
+  container.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom: 8px;">
+      <div>
+        <div style="font-size:11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Latest</div>
+        <div style="font-family: var(--serif); font-size: 28px; font-weight: 500; font-variant-numeric: tabular-nums;">${last.kg} <span style="font-size: 14px; color: var(--graphite); font-weight: 400;">kg</span></div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Since first log</div>
+        <div style="font-family: var(--serif); font-size: 18px; font-weight: 500; color: ${deltaColor}; font-variant-numeric: tabular-nums;">${deltaStr}</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 ${w} ${h}" width="100%" style="display:block;">
+      ${gridLines}
+      <path d="${area}" fill="#7C2D3E" fill-opacity="0.08"/>
+      <path d="${path}" fill="none" stroke="#7C2D3E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      ${dots}
+      ${yLabels}
+      <text x="${scaleX(xMin)}" y="${h - 6}" font-family="Inter" font-size="10" fill="#A8A29E" text-anchor="start">${fmtDate(pts[0].date)}</text>
+      <text x="${scaleX(xMax)}" y="${h - 6}" font-family="Inter" font-size="10" fill="#A8A29E" text-anchor="end">${fmtDate(last.date)}</text>
+    </svg>
+    <div style="font-size: 12px; color: var(--muted); text-align: center; margin-top: 6px;">${pts.length} entries · showing last ${Math.min(pts.length, 30)}</div>
+  `;
+}
+
+function renderHistory() {
+  const box = document.getElementById('historyBox');
+  if (data.weights.length === 0) {
+    box.innerHTML = '<div class="chart-empty" style="padding: 20px;">Nothing logged yet.</div>';
+    return;
+  }
+  const sorted = [...data.weights].sort((a, b) => b.date.localeCompare(a.date));
+  box.innerHTML = sorted.map(w => `
+    <div class="log-entry">
+      <div class="log-date">${new Date(w.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</div>
+      <div style="display:flex; align-items:center; gap: 10px;">
+        <div class="log-weight">${w.kg.toFixed(1)} <span style="font-size:12px; color:var(--muted); font-weight:400;">kg</span></div>
+        <button class="log-delete" onclick="deleteWeight('${w.date}')" title="Delete">×</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ============ WEEKLY REVIEW ============
+function addReview() {
+  const review = {
+    date: new Date().toISOString().slice(0, 10),
+    logged: document.getElementById('rLogged').value || '—',
+    gym: document.getElementById('rGym').value || '—',
+    steps: document.getElementById('rSteps').value || '—',
+    sleep: document.getElementById('rSleep').value || '—',
+    weight: document.getElementById('rWeight').value || '—',
+    sideways: document.getElementById('rSideways').value || '',
+    fix: document.getElementById('rFix').value || ''
+  };
+  data.reviews.unshift(review);
+  saveData(data);
+  ['rLogged','rGym','rSteps','rSleep','rWeight','rSideways','rFix'].forEach(id => document.getElementById(id).value = '');
+  renderReviews();
+  alert('Saved.');
+}
+
+function deleteReview(idx) {
+  if (!confirm('Delete this review?')) return;
+  data.reviews.splice(idx, 1);
+  saveData(data);
+  renderReviews();
+}
+
+function renderReviews() {
+  const box = document.getElementById('reviewList');
+  if (data.reviews.length === 0) {
+    box.innerHTML = '<div class="card"><div class="chart-empty" style="padding: 20px;">No reviews yet.</div></div>';
+    return;
+  }
+  box.innerHTML = data.reviews.map((r, i) => `
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
+        <div style="font-family: var(--serif); font-size: 15px; font-weight: 500;">${new Date(r.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</div>
+        <button class="log-delete" onclick="deleteReview(${i})" title="Delete">×</button>
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 13px; margin-bottom: 8px;">
+        <div><span class="text-muted">Log:</span> <strong>${r.logged}/7</strong></div>
+        <div><span class="text-muted">Gym:</span> <strong>${r.gym}/6</strong></div>
+        <div><span class="text-muted">Steps:</span> <strong>${r.steps}</strong></div>
+        <div><span class="text-muted">Sleep:</span> <strong>${r.sleep}h</strong></div>
+        <div><span class="text-muted">Weight:</span> <strong>${r.weight} kg</strong></div>
+      </div>
+      ${r.sideways ? `<div class="small" style="margin-top:8px;"><span class="text-muted">Sideways:</span> ${r.sideways}</div>` : ''}
+      ${r.fix ? `<div class="small" style="margin-top: 4px;"><span class="text-muted">Fix:</span> ${r.fix}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// ============ DAILY CHECK-IN ============
+const CHECKIN_ITEMS = [
+  { key: 'protein', label: 'Hit ~140g protein today' },
+  { key: 'calories', label: 'Stayed under ~2,000 calories' },
+  { key: 'gym', label: 'Went to the gym' },
+  { key: 'steps', label: 'Got 4,000+ steps' },
+  { key: 'sleep', label: 'Slept 7+ hours last night' }
+];
+
+function todayISO() {
+  const d = new Date();
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+function getCheckin(dateStr) {
+  return data.checkins.find(c => c.date === dateStr);
+}
+
+function scoreCheckin(c) {
+  if (!c) return 0;
+  return CHECKIN_ITEMS.filter(item => c[item.key]).length;
+}
+
+function calculateCurrentStreak() {
+  if (data.checkins.length === 0) return 0;
+  const validDates = new Set(
+    data.checkins.filter(c => scoreCheckin(c) >= 1).map(c => c.date)
+  );
+  const todayStr = todayISO();
+  const todayEntry = getCheckin(todayStr);
+  // If today was logged but hit 0/5, streak is broken today
+  if (todayEntry && !validDates.has(todayStr)) return 0;
+  let streak = 0;
+  let d = new Date();
+  d.setHours(0, 0, 0, 0);
+  // If today has no entry yet, start counting from yesterday
+  if (!todayEntry) d.setDate(d.getDate() - 1);
+  while (true) {
+    const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    if (validDates.has(dateStr)) {
+      streak++;
+      d.setDate(d.getDate() - 1);
+    } else {
+      break;
+    }
+  }
+  return streak;
+}
+
+function calculateBestStreak() {
+  if (data.checkins.length === 0) return 0;
+  const validDates = [...new Set(
+    data.checkins.filter(c => scoreCheckin(c) >= 1).map(c => c.date)
+  )].sort();
+  if (validDates.length === 0) return 0;
+  let best = 1, current = 1;
+  for (let i = 1; i < validDates.length; i++) {
+    const prev = new Date(validDates[i-1]);
+    const curr = new Date(validDates[i]);
+    const diff = Math.round((curr - prev) / 86400000);
+    if (diff === 1) {
+      current++;
+      best = Math.max(best, current);
+    } else {
+      current = 1;
+    }
+  }
+  return best;
+}
+
+function calculateMonthCount() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = now.getMonth();
+  return data.checkins.filter(c => {
+    if (scoreCheckin(c) < 1) return false;
+    const d = new Date(c.date);
+    return d.getFullYear() === y && d.getMonth() === m;
+  }).length;
+}
+
+function renderTodayCheckin() {
+  const box = document.getElementById('todayCheckin');
+  const today = getCheckin(todayISO());
+  const streak = calculateCurrentStreak();
+
+  if (today) {
+    const score = scoreCheckin(today);
+    const scoreColor = score >= 4 ? '#4A6B3A' : score >= 2 ? '#8F6B1F' : '#8B3A2E';
+    const bannerBg = score >= 4 ? '#E8EEDD' : score >= 2 ? '#F5EAD1' : '#F5DED8';
+    let html = `<div style="padding:14px 18px; background:${bannerBg}; color:${scoreColor}; display:flex; justify-content:space-between; align-items:center; border-bottom:0.5px solid rgba(0,0,0,0.08);">
+      <span style="font-size:14px;">Tonight's check-in saved</span>
+      <strong style="font-family:'Fraunces',Georgia,serif; font-size:20px; font-weight:500;">${score}/5 hit</strong>
+    </div>`;
+    CHECKIN_ITEMS.forEach((item, i) => {
+      const hit = today[item.key];
+      const isLast = i === CHECKIN_ITEMS.length - 1;
+      const labelColor = hit ? '#1C1917' : '#A8A29E';
+      const labelDeco = hit ? '' : 'text-decoration:line-through;';
+      const circleBg = hit ? '#7C2D3E' : '#FBF8EF';
+      const circleBorder = hit ? '#7C2D3E' : '#D4C8B3';
+      const border = isLast ? '' : 'border-bottom:0.5px solid #E7DFD1;';
+      const inner = hit
+        ? '<svg viewBox="0 0 24 24" width="14" height="14" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 10 18 20 6"/></svg>'
+        : '<span style="display:inline-block; width:10px; height:2px; background:#A8A29E; border-radius:1px;"></span>';
+      html += `<div style="display:flex; align-items:center; justify-content:space-between; padding:14px 18px; ${border}">
+        <span style="font-size:14.5px; color:${labelColor}; ${labelDeco}">${item.label}</span>
+        <span style="width:26px; height:26px; border-radius:50%; background:${circleBg}; border:1.5px solid ${circleBorder}; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">${inner}</span>
+      </div>`;
+    });
+    html += `<div style="padding:12px 18px;"><button class="secondary" onclick="editCheckin()" style="width:100%">Edit today's check-in</button></div>`;
+    if (streak > 0) {
+      html += `<div class="streak-line"><span>Current streak</span><strong>${streak} ${streak === 1 ? 'day' : 'days'}</strong></div>`;
+    }
+    box.innerHTML = html;
+  } else {
+    const rows = CHECKIN_ITEMS.map(item => `
+      <label class="check-row">
+        <input type="checkbox" id="c_${item.key}" onchange="void 0">
+        <span class="check-label">${item.label}</span>
+        <span class="check-visual"><svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg></span>
+      </label>
+    `).join('');
+    box.innerHTML = `
+      <div class="checkin-header">
+        <span class="checkin-title">Tonight</span>
+        <span style="font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500;">5 questions</span>
+      </div>
+      ${rows}
+      <div class="checkin-actions">
+        <button class="primary" onclick="saveCheckin()">Save tonight's check-in</button>
+      </div>
+      ${streak > 0 ? `<div class="streak-line"><span>Current streak</span><strong>${streak} ${streak === 1 ? 'day' : 'days'}</strong></div>` : ''}
+    `;
+  }
+}
+
+function saveCheckin() {
+  const today = todayISO();
+  const checkin = { date: today };
+  CHECKIN_ITEMS.forEach(item => {
+    checkin[item.key] = document.getElementById(`c_${item.key}`).checked;
+  });
+  data.checkins = data.checkins.filter(c => c.date !== today);
+  data.checkins.push(checkin);
+  data.checkins.sort((a, b) => a.date.localeCompare(b.date));
+  saveData(data);
+  renderTodayCheckin();
+  renderCheckinHistory();
+}
+
+function editCheckin() {
+  const today = todayISO();
+  const existing = getCheckin(today);
+  data.checkins = data.checkins.filter(c => c.date !== today);
+  // don't save yet — just re-render with existing values pre-filled
+  const box = document.getElementById('todayCheckin');
+  const rows = CHECKIN_ITEMS.map(item => `
+    <label class="check-row">
+      <input type="checkbox" id="c_${item.key}" ${existing[item.key] ? 'checked' : ''}>
+      <span class="check-label">${item.label}</span>
+      <span class="check-visual"><svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg></span>
+    </label>
+  `).join('');
+  box.innerHTML = `
+    <div class="checkin-header">
+      <span class="checkin-title">Editing today</span>
+      <span style="font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500;">tap to change</span>
+    </div>
+    ${rows}
+    <div class="checkin-actions">
+      <button class="primary" onclick="saveCheckin()">Save changes</button>
+    </div>
+  `;
+  // Note: we removed the entry above — if user closes app without saving, that day is lost.
+  // Re-add it back to storage so it's persistent unless explicitly changed
+  data.checkins.push(existing);
+  data.checkins.sort((a, b) => a.date.localeCompare(b.date));
+  saveData(data);
+}
+
+function renderCheckinHistory() {
+  document.getElementById('statCurrent').textContent = calculateCurrentStreak();
+  document.getElementById('statBest').textContent = calculateBestStreak();
+  const monthCount = calculateMonthCount();
+  const daysInMonth = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate();
+  document.getElementById('statMonth').innerHTML = `${monthCount}<small style="font-size:13px; color:var(--muted); font-weight:400;">/${daysInMonth}</small>`;
+
+  const grid = document.getElementById('checkinGrid');
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const dots = [];
+  // Show last 30 days, oldest to newest
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const entry = getCheckin(dateStr);
+    const score = scoreCheckin(entry);
+    const logged = !!entry;
+    const isToday = i === 0;
+    const label = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ` · ${entry ? score + '/5' : 'not logged'}`;
+    dots.push(`<div class="checkin-dot" data-score="${score}" data-logged="${logged}" data-today="${isToday}" title="${label}" onclick="openEditModal('${dateStr}')"></div>`);
+  }
+  grid.innerHTML = dots.join('');
+}
+
+// ============ EDIT MODAL (for any day) ============
+let currentEditDate = null;
+
+function formatModalDate(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  const todayStr = todayISO();
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const yesterdayStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
+  if (dateStr === todayStr) return 'Today · ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  if (dateStr === yesterdayStr) return 'Yesterday · ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  return d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+}
+
+function openEditModal(dateStr) {
+  currentEditDate = dateStr;
+  const entry = getCheckin(dateStr) || {};
+  const hasEntry = !!getCheckin(dateStr);
+
+  document.getElementById('modalDate').textContent = formatModalDate(dateStr);
+  document.getElementById('modalHint').textContent = hasEntry ? 'Tap items to change what you hit.' : 'Adding a new entry for this day.';
+
+  const body = document.getElementById('modalBody');
+  body.innerHTML = CHECKIN_ITEMS.map(item => `
+    <label class="check-row">
+      <input type="checkbox" id="em_${item.key}" ${entry[item.key] ? 'checked' : ''}>
+      <span class="check-label">${item.label}</span>
+      <span class="check-visual"><svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg></span>
+    </label>
+  `).join('');
+
+  const deleteBtn = document.getElementById('modalDelete');
+  deleteBtn.style.display = hasEntry ? 'block' : 'none';
+
+  document.getElementById('editModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeEditModal(e) {
+  if (e && e.target !== e.currentTarget) return;
+  document.getElementById('editModal').classList.remove('open');
+  document.body.style.overflow = '';
+  currentEditDate = null;
+}
+
+function saveEditModal() {
+  if (!currentEditDate) return;
+  const entry = { date: currentEditDate };
+  CHECKIN_ITEMS.forEach(item => {
+    entry[item.key] = document.getElementById(`em_${item.key}`).checked;
+  });
+  data.checkins = data.checkins.filter(c => c.date !== currentEditDate);
+  data.checkins.push(entry);
+  data.checkins.sort((a, b) => a.date.localeCompare(b.date));
+  saveData(data);
+  closeEditModal();
+  renderTodayCheckin();
+  renderCheckinHistory();
+}
+
+function deleteEditEntry() {
+  if (!currentEditDate) return;
+  if (!confirm('Delete this day\'s check-in? This can\'t be undone.')) return;
+  data.checkins = data.checkins.filter(c => c.date !== currentEditDate);
+  saveData(data);
+  closeEditModal();
+  renderTodayCheckin();
+  renderCheckinHistory();
+}
+
+// ============ EXPORT / RESET ============
+function exportData() {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `plan-data-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+function resetData() {
+  if (!confirm('This will delete all weights, reviews, and check-ins. You can\'t undo this. Continue?')) return;
+  if (!confirm('Really? Everything?')) return;
+  data = { weights: [], reviews: [], checkins: [] };
+  saveData(data);
+  renderChart();
+  renderHistory();
+  renderReviews();
+  renderTodayCheckin();
+  renderCheckinHistory();
+}
+
+// ============ INIT ============
+function init() {
+  document.getElementById('wDate').value = new Date().toISOString().slice(0, 10);
+  updateHeader();
+  setReminder();
+  updateNextUp();
+  renderChart();
+  renderHistory();
+  renderReviews();
+  renderTodayCheckin();
+  renderCheckinHistory();
+  setInterval(updateNextUp, 60000); // refresh next-up each minute
+}
+init();
+</script>
+
+</body>
+</html>
